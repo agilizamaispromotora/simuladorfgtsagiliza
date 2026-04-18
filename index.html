@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agiliza Credi • Simulador FGTS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #e9e4de;
+      color: #1f1f1f;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .topo {
+      background: #2f6699;
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 24px;
+      margin-bottom: 22px;
+    }
+
+    .topo h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .topo p {
+      margin: 0;
+      font-size: 15px;
+      opacity: 0.98;
+    }
+
+    .bloco {
+      background: #f3f3f3;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .titulo-bloco {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 20px;
+      color: #184f86;
+    }
+
+    .titulo-bloco::before {
+      content: "";
+      width: 5px;
+      height: 24px;
+      background: #f58220;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .campo label {
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .campo input,
+    .campo select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cfcfcf;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      outline: none;
+      background: #fff;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    textarea:focus {
+      border-color: #2f6699;
+    }
+
+    .acoes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-principal {
+      background: #2f6699;
+      color: #fff;
+    }
+
+    .btn-principal:hover {
+      opacity: 0.95;
+    }
+
+    .btn-secundario {
+      background: #dfe7ef;
+      color: #184f86;
+    }
+
+    .btn-secundario:hover {
+      opacity: 0.95;
+    }
+
+    textarea {
+      min-height: 260px;
+      resize: vertical;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .rodape-info {
+      font-size: 13px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      body {
+        padding: 14px;
+      }
+
+      .topo h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topo">
+      <h1>Agiliza Credi • Simulador FGTS</h1>
+      <p>Preencha os dados abaixo para gerar a simulação de forma rápida e padronizada.</p>
+    </div>
+
+    <div class="bloco">
+      <h2 class="titulo-bloco">Dados do cliente</h2>
+
+      <div class="grid">
+        <div class="campo">
+          <label for="nome">Cliente</label>
+          <input type="text" id="nome" placeholder="Nome do cliente">
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF</label>
+          <input type="text" id="cpf" placeholder="000.000.000-00">
+        </div>
+
+        <div class="campo">
+          <label for="banco">Banco</label>
+          <input type="text" id="banco" placeholder="Ex: BMG">
+        </div>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2 class="titulo-bloco">Simulação FGTS</h2>
+
+      <div class="grid-2">
+        <div class="campo">
+          <label for="liberado">Valor liberado</label>
+          <input type="text" id="liberado" placeholder="Ex: 5.200,00">
+        </div>
+
+        <div class="campo">
+          <label for="prazo">Prazo contratado</label>
+          <input type="text" id="prazo" placeholder="Ex: 7 parcelas">
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button class="btn-principal" onclick="gerarSimulacao()">Gerar simulação</button>
+        <button class="btn-secundario" onclick="copiarSimulacao()">Copiar simulação</button>
+        <button class="btn-secundario" onclick="limparCampos()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="bloco">
+      <h2 class="titulo-bloco">Resultado</h2>
+
+      <textarea id="resultado" placeholder="A simulação aparecerá aqui..."></textarea>
+      <div class="rodape-info">Texto pronto para copiar e enviar ao cliente no WhatsApp.</div>
+    </div>
+  </div>
+
+  <script>
+    function gerarSimulacao() {
+      const nome = document.getElementById("nome").value.trim();
+      const cpf = document.getElementById("cpf").value.trim();
+      const banco = document.getElementById("banco").value.trim();
+      const liberado = document.getElementById("liberado").value.trim();
+      const prazo = document.getElementById("prazo").value.trim();
+
+      const texto = `🧾 SIMULAÇÃO FGTS
+
+Cliente: ${nome}
+CPF: ${cpf}
+
+🏦 Banco: ${banco}
+💰 Valor liberado: R$ ${liberado}
+📅 Prazo contratado: ${prazo}
+
+✔ Sem parcelas mensais
+✔ Desconto direto no saldo do FGTS
+✔ Contratação simples e rápida
+
+Se estiver tudo certo, já posso dar andamento para você 😊`;
+
+      document.getElementById("resultado").value = texto;
+    }
+
+    function copiarSimulacao() {
+      const resultado = document.getElementById("resultado");
+
+      if (!resultado.value.trim()) {
+        alert("Primeiro gere a simulação.");
+        return;
+      }
+
+      resultado.select();
+      resultado.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      alert("Simulação copiada com sucesso!");
+    }
+
+    function limparCampos() {
+      document.getElementById("nome").value = "";
+      document.getElementById("cpf").value = "";
+      document.getElementById("banco").value = "";
+      document.getElementById("liberado").value = "";
+      document.getElementById("prazo").value = "";
+      document.getElementById("resultado").value = "";
+    }
+  </script>
+</body>
+</html>
